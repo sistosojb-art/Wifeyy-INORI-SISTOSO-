@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet"> <!-- Cute cursive font -->
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffe6f0, #ff99cc);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #ff0066;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 8px #ffb3d9;
+      padding: 0 10px;
+      transition: opacity 0.5s ease;
+    }
+
+    button {
+      font-size: 1.3em;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 100px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn {
+      background-color: #ff66b3;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    #noBtn {
+      background-color: #ffccff;
+      color: #ff0066;
+      position: absolute;
+      min-width: 100px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #noBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    #message {
+      margin-top: 40px;
+      font-size: 2em;
+      color: #ff0066;
+      display: none;
+      padding: 0 10px;
+      text-shadow: 2px 2px 8px #ffb3d9;
+      font-family: 'Pacifico', cursive; /* New font */
+      transition: opacity 1s ease;
+    }
+
+    /* Floating hearts & tulips */
+    .floating {
+      position: absolute;
+      font-size: 1.5em;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-50vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8em; }
+      button { font-size: 1.1em; padding: 10px 20px; }
+      #message { font-size: 1.6em; }
+      .floating { font-size: 1.2em; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">Will you be my Valentine? 💕</h1>
+  <button id="yesBtn">YES</button>
+  <button id="noBtn">NO</button>
+  <div id="message">I LOVE YOU MOREEEEEE PO WIFEY 🌷💖</div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+    const question = document.getElementById('question');
+
+    // NO button comments
+    let noComments = ["Are you sure? 😢", "Wifey u sure? 🥺", "Wifey pleaseee 🙏"];
+    let noIndex = 0;
+
+    // NO button moves
+    function moveNoButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 10;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 10;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      noBtn.textContent = noComments[noIndex % noComments.length];
+      noIndex++;
+
+      let currentSize = parseInt(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (currentSize + 2) + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      yesBtn.style.display = 'none';
+      noBtn.style.display = 'none';
+      question.style.opacity = '0'; // Hide question
+      setTimeout(() => {
+        question.style.display = 'none';
+        message.style.display = 'block'; // Show message
+      }, 500);
+    });
+
+    // Floating hearts and tulips
+    const emojis = ["💕","🌷"];
+    for(let i=0; i<15; i++){
+      const span = document.createElement('span');
+      span.className = 'floating';
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDuration = 5 + Math.random() * 5 + 's';
+      span.style.fontSize = 20 + Math.random()*20 + 'px';
+      document.body.appendChild(span);
+    }
+  </script>
+</body>
+</html>
